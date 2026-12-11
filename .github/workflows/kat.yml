@@ -1,0 +1,16 @@
+name: Verify Adamant Open-Core KAT Vectors
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  kat:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test verify_kat.mjs
